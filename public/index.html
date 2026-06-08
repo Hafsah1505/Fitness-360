@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Fitness 360</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='none' stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='48' d='M48 256h416M384 128v256M128 128v256M48 160v192M464 160v192'/></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Ionicons for beautiful simple icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <ion-icon name="barbell-outline"></ion-icon>
+            Fitness 360
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active"><ion-icon name="grid-outline"></ion-icon> Dashboard</a></li>
+            <li><a href="member.html"><ion-icon name="people-outline"></ion-icon> Members</a></li>
+            <li><a href="trainer.html"><ion-icon name="body-outline"></ion-icon> Trainers</a></li>
+            <li><a href="class.html"><ion-icon name="calendar-outline"></ion-icon> Classes</a></li>
+            <li><a href="invoice.html"><ion-icon name="card-outline"></ion-icon> Invoices</a></li>
+            <li><a href="workout.html"><ion-icon name="barbell-outline"></ion-icon> Workouts</a></li>
+            <li><a href="diet.html"><ion-icon name="nutrition-outline"></ion-icon> Diet Plans</a></li>
+            <li><a href="equipment.html"><ion-icon name="bicycle-outline"></ion-icon> Equipment</a></li>
+            <li><a href="locker.html"><ion-icon name="lock-closed-outline"></ion-icon> Lockers</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <h1>Overview</h1>
+            <div class="user-profile">
+                <!-- Placeholder for future profile dropdown -->
+            </div>
+        </header>
+
+        <!-- Top Stat Cards -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Total Members</h3>
+                <div class="value" id="total-members">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Active Trainers</h3>
+                <div class="value" id="total-trainers">-</div>
+            </div>
+            <div class="stat-card revenue">
+                <h3>Total Revenue</h3>
+                <div class="value" id="total-revenue">Rs. -</div>
+            </div>
+            <div class="stat-card">
+                <h3>Upcoming Classes</h3>
+                <div class="value" id="total-classes">-</div>
+            </div>
+        </div>
+
+        <!-- Recent Data Table -->
+        <div class="recent-section">
+            <h2>Recent Bookings</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Date</th>
+                        <th>Member ID</th>
+                        <th>Schedule ID</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recent-bookings-body">
+                    <!-- Data will be injected here via JS -->
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading bookings...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

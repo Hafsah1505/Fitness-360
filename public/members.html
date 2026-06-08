@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members - Gym Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <ion-icon name="barbell-outline"></ion-icon>
+            GymSystem
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><ion-icon name="grid-outline"></ion-icon> Dashboard</a></li>
+            <li><a href="members.html" class="active"><ion-icon name="people-outline"></ion-icon> Members</a></li>
+            <li><a href="#"><ion-icon name="body-outline"></ion-icon> Trainers</a></li>
+            <li><a href="#"><ion-icon name="calendar-outline"></ion-icon> Classes & Schedules</a></li>
+            <li><a href="#"><ion-icon name="card-outline"></ion-icon> Billing & Invoices</a></li>
+            <li><a href="#"><ion-icon name="nutrition-outline"></ion-icon> Workout & Diet</a></li>
+            <li><a href="#"><ion-icon name="bicycle-outline"></ion-icon> Equipment & Lockers</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <h1>Manage Members</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="openAddModalBtn"><ion-icon name="person-add-outline"></ion-icon> Add New Member</button>
+            </div>
+        </header>
+
+        <!-- Data Table Section -->
+        <div class="recent-section">
+            <h2>All Members</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Gender</th>
+                        <th>Join Date</th>
+                    </tr>
+                </thead>
+                <tbody id="members-body">
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: var(--text-muted);">Loading members...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add Member Modal -->
+    <div class="modal" id="addMemberModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+            <h2>Add New Member</h2>
+            <form id="addMemberForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="phone" placeholder="0300-1234567">
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="dob">
+                </div>
+                <div class="form-group">
+                    <label>Branch ID (e.g. 1)</label>
+                    <input type="number" id="branch_id" required value="1">
+                </div>
+                <div class="form-group">
+                    <label>Plan ID (e.g. 1)</label>
+                    <input type="number" id="plan_id" required value="1">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Save Member</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/members.js"></script>
+</body>
+</html>

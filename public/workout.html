@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Plans 🏋️ - Fitness 360</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='none' stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='48' d='M48 256h416M384 128v256M128 128v256M48 160v192M464 160v192'/></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <ion-icon name="barbell-outline"></ion-icon>
+            Fitness 360
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><ion-icon name="grid-outline"></ion-icon> Dashboard</a></li>
+            <li><a href="member.html"><ion-icon name="people-outline"></ion-icon> Members</a></li>
+            <li><a href="trainer.html"><ion-icon name="body-outline"></ion-icon> Trainers</a></li>
+            <li><a href="class.html"><ion-icon name="calendar-outline"></ion-icon> Classes</a></li>
+            <li><a href="invoice.html"><ion-icon name="card-outline"></ion-icon> Invoices</a></li>
+            <li><a href="workout.html"><ion-icon name="barbell-outline"></ion-icon> Workouts</a></li>
+            <li><a href="diet.html"><ion-icon name="nutrition-outline"></ion-icon> Diet Plans</a></li>
+            <li><a href="equipment.html"><ion-icon name="bicycle-outline"></ion-icon> Equipment</a></li>
+            <li><a href="locker.html"><ion-icon name="lock-closed-outline"></ion-icon> Lockers</a></li>
+        </ul>
+    </nav>
+
+    
+    <main class="main-content">
+        <header>
+            <h1>Manage Workout Plans 🏋️</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="openAddModalBtn"><ion-icon name="add-outline"></ion-icon> Add New</button>
+            </div>
+        </header>
+
+        <div class="recent-section">
+            <h2>All Workout Plans 🏋️</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th><th>PLAN DETAILS</th><th>START DATE</th><th>END DATE</th><th>MEMBER ID</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="data-body">
+                    <tr><td colspan="10" style="text-align: center; color: var(--text-muted);">Loading data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+            <h2 id="modalTitle">Add New Workout Plans 🏋️</h2>
+            <form id="addForm">
+                
+                <div class="form-group">
+                    <label>PLAN DETAILS</label>
+                    <input type="text" id="plan_details" required placeholder="e.g. 3 sets of 15 pushups 🥑 🍗">
+                </div>
+                <div class="form-group">
+                    <label>START DATE</label>
+                    <input type="text" id="start_date" required placeholder="e.g. 2023-12-31">
+                </div>
+                <div class="form-group">
+                    <label>END DATE</label>
+                    <input type="text" id="end_date" required placeholder="e.g. 2023-12-31">
+                </div>
+                <div class="form-group">
+                    <label>MEMBER ID</label>
+                    <select id="member_id" required><option value="">Fetching Members...</option></select>
+                </div>
+                <div class="form-group">
+                    <label>TRAINER ID</label>
+                    <select id="trainer_id" required><option value="">Fetching Trainers...</option></select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/workout.js"></script>
+</body>
+</html>

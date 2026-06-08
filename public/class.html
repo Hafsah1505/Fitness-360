@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes - Fitness 360</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='none' stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='48' d='M48 256h416M384 128v256M128 128v256M48 160v192M464 160v192'/></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <ion-icon name="barbell-outline"></ion-icon>
+            Fitness 360
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><ion-icon name="grid-outline"></ion-icon> Dashboard</a></li>
+            <li><a href="member.html"><ion-icon name="people-outline"></ion-icon> Members</a></li>
+            <li><a href="trainer.html"><ion-icon name="body-outline"></ion-icon> Trainers</a></li>
+            <li><a href="class.html"><ion-icon name="calendar-outline"></ion-icon> Classes</a></li>
+            <li><a href="invoice.html"><ion-icon name="card-outline"></ion-icon> Invoices</a></li>
+            <li><a href="workout.html"><ion-icon name="barbell-outline"></ion-icon> Workouts</a></li>
+            <li><a href="diet.html"><ion-icon name="nutrition-outline"></ion-icon> Diet Plans</a></li>
+            <li><a href="equipment.html"><ion-icon name="bicycle-outline"></ion-icon> Equipment</a></li>
+            <li><a href="locker.html"><ion-icon name="lock-closed-outline"></ion-icon> Lockers</a></li>
+        </ul>
+    </nav>
+    
+    <main class="main-content">
+        <header>
+            <h1>Manage Classes</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="openAddModalBtn"><ion-icon name="add-outline"></ion-icon> Add New Class</button>
+            </div>
+        </header>
+
+        <div class="recent-section">
+            <h2>All Classes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>CLASS NAME</th>
+                        <th>TYPE</th>
+                        <th>TRAINER ID</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="data-body">
+                    <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Loading data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+            <h2 id="modalTitle">Add New Class</h2>
+            <form id="addForm">
+                <div class="form-group">
+                    <label>CLASS NAME</label>
+                    <input type="text" id="class_name" required placeholder="e.g. Kickboxing Pro">
+                </div>
+                <div class="form-group">
+                    <label>TYPE</label>
+                    <select id="type" required>
+                        <option value="Cardio">Cardio</option>
+                        <option value="Strength">Strength</option>
+                        <option value="Yoga/Flexibility">Yoga/Flexibility</option>
+                        <option value="HIIT">HIIT</option>
+                        <option value="Boxing/Martial Arts">Boxing/Martial Arts</option>
+                        <option value="Pilates">Pilates</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>TRAINER</label>
+                    <select id="trainer_id" required>
+                        <option value="">Fetching trainers...</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Book Class Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeBookModalBtn">&times;</button>
+            <h2 id="bookModalTitle">Book Class</h2>
+            <form id="bookForm">
+                <input type="hidden" id="book_class_id">
+                
+                <div class="form-group">
+                    <label>Member</label>
+                    <select id="book_member_id" required>
+                        <option value="">Fetching members...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Available Trainer</label>
+                    <select id="book_trainer_id" required disabled>
+                        <option value="">Fetching trainer...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Schedule</label>
+                    <select id="book_schedule_id" required>
+                        <option value="">Fetching latest schedule...</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; background: var(--accent);">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/class.js"></script>
+</body>
+</html>
